@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ShieldSentry | SSH Honeypot Dashboard</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Leaflet Map CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin=""/>
+    
+    <!-- Custom Style -->
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <div class="glow-bg"></div>
+    
+    <div class="app-container">
+        <!-- Header -->
+        <header>
+            <div class="brand">
+                <i class="fa-solid fa-shield-halved logo-icon"></i>
+                <div class="title-group">
+                    <h1>ShieldSentry</h1>
+                    <p class="subtitle">Cyber Threat Analysis & SSH Honeypot Dashboard</p>
+                </div>
+            </div>
+            <div class="header-right" style="display: flex; align-items: center; gap: 20px;">
+                <a href="https://github.com/hasanteker/ssh-honeypot" target="_blank" class="github-header-link" style="color: var(--text-primary); font-size: 20px; text-decoration: none; transition: color 0.3s;" onmouseover="this.style.color='var(--neon-blue)'" onmouseout="this.style.color='var(--text-primary)'">
+                    <i class="fa-brands fa-github"></i>
+                </a>
+                <div class="system-status">
+                    <span class="pulse-dot"></span>
+                    <span class="status-text">HONEYPOT ACTIVE</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Stats Overview Cards -->
+        <section class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-icon-wrapper blue-glow">
+                    <i class="fa-solid fa-server"></i>
+                </div>
+                <div class="stat-info">
+                    <h3>Total Connections</h3>
+                    <p id="stat-total-attempts">0</p>
+                </div>
+            </div>
+            
+            <div class="stat-card">
+                <div class="stat-icon-wrapper red-glow">
+                    <i class="fa-solid fa-user-secret"></i>
+                </div>
+                <div class="stat-info">
+                    <h3>Unique Attackers</h3>
+                    <p id="stat-unique-ips">0</p>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon-wrapper green-glow">
+                    <i class="fa-solid fa-terminal"></i>
+                </div>
+                <div class="stat-info">
+                    <h3>Commands Executed</h3>
+                    <p id="stat-total-commands">0</p>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon-wrapper yellow-glow">
+                    <i class="fa-solid fa-virus-slash"></i>
+                </div>
+                <div class="stat-info">
+                    <h3>Malware Captured</h3>
+                    <p id="stat-total-malware">0</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Map and Threat Feed -->
+        <section class="main-grid">
+            <!-- Left Side: Map -->
+            <div class="card map-card">
+                <div class="card-header">
+                    <h2><i class="fa-solid fa-earth-americas"></i> Attacker Geographic Distribution</h2>
+                </div>
+                <div class="card-body">
+                    <div id="map"></div>
+                </div>
+            </div>
+
+            <!-- Right Side: Live Feed -->
+            <div class="card feed-card">
+                <div class="card-header">
+                    <h2><i class="fa-solid fa-fire"></i> Live Threat Feed</h2>
+                    <span class="feed-badge">LIVE</span>
+                </div>
+                <div class="card-body feed-container" id="live-feed">
+                    <div class="feed-placeholder">Awaiting live threat feeds...</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Malware Captured Section -->
+        <section class="malware-section">
+            <div class="card malware-card">
+                <div class="card-header">
+                    <h2><i class="fa-solid fa-virus"></i> Captured Malware Samples</h2>
+                </div>
+                <div class="card-body table-container">
+                    <table class="cyber-table">
+                        <thead>
+                            <tr>
+                                <th>Timestamp</th>
+                                <th>Attacker IP</th>
+                                <th>Source URL (Wget/Curl)</th>
+                                <th>Saved File Path</th>
+                                <th>SHA-256 Hash</th>
+                            </tr>
+                        </thead>
+                        <tbody id="malware-table-body">
+                            <tr>
+                                <td colspan="5" class="table-placeholder">No malware samples captured yet.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- Credential Charts & Commands -->
+        <section class="details-grid">
+            <!-- Top Usernames -->
+            <div class="card charts-card">
+                <div class="card-header">
+                    <h2><i class="fa-solid fa-user"></i> Top Attempted Usernames</h2>
+                </div>
+                <div class="card-body">
+                    <div class="chart-container">
+                        <canvas id="usernamesChart"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Top Passwords -->
+            <div class="card charts-card">
+                <div class="card-header">
+                    <h2><i class="fa-solid fa-key"></i> Top Attempted Passwords</h2>
+                </div>
+                <div class="card-body">
+                    <div class="chart-container">
+                        <canvas id="passwordsChart"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Captured Commands -->
+            <div class="card commands-card">
+                <div class="card-header">
+                    <h2><i class="fa-solid fa-terminal"></i> Recently Executed Commands</h2>
+                </div>
+                <div class="card-body command-log-container" id="command-log">
+                    <div class="feed-placeholder">Awaiting captured commands...</div>
+                </div>
+            </div>
+        </section>
+        
+        <footer>
+            <p>Copyright © 2026 Hasan Teker. All rights reserved. <a href="https://github.com/hasanteker/ssh-honeypot" target="_blank" style="color: var(--neon-blue); text-decoration: none; margin-left: 10px;"><i class="fa-brands fa-github"></i> GitHub</a></p>
+        </footer>
+    </div>
+
+    <!-- Leaflet JS -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- Custom Application Script -->
+    <script src="/static/js/app.js"></script>
+</body>
+</html>

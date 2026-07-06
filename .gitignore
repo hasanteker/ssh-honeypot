@@ -1,0 +1,20 @@
+# Virtual Environment
+venv/
+ENV/
+
+# Python Cache
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Application Data & Credentials
+*.db
+server.key
+
+# Downloaded files (captures)
+captured_malware/
+
+# OS specific
+.DS_Store
+Thumbs.db

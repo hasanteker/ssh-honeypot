@@ -1,0 +1,7 @@
+{
+  "honeypot_port": 2222,
+  "api_host": "0.0.0.0",
+  "api_port": 8000,
+  "max_download_size_mb": 10,
+  "malware_dir": "captured_malware"
+}
