@@ -133,7 +133,7 @@ function animateCounter(elementId, targetValue) {
 
 // Update Top stats cards
 async function updateStats() {
-    const response = await fetch('/api/stats');
+    const response = await fetch('api/stats');
     const stats = await response.json();
     
     animateCounter('stat-total-attempts', stats.total_attempts);
@@ -144,7 +144,7 @@ async function updateStats() {
 
 // Update Live Threat Feed
 async function updateRecentLogs() {
-    const response = await fetch('/api/recent');
+    const response = await fetch('api/recent');
     const logs = await response.json();
     const feedContainer = document.getElementById('live-feed');
     
@@ -199,7 +199,7 @@ async function updateRecentLogs() {
 
 // Update charts with Top credentials data
 async function updateCharts() {
-    const response = await fetch('/api/top-credentials');
+    const response = await fetch('api/top-credentials');
     const data = await response.json();
     
     // Top Usernames
@@ -221,7 +221,7 @@ async function updateCharts() {
 
 // Update captured commands list
 async function updateCommands() {
-    const response = await fetch('/api/commands');
+    const response = await fetch('api/commands');
     const commands = await response.json();
     const commandLog = document.getElementById('command-log');
     
@@ -253,7 +253,7 @@ async function updateCommands() {
 
 // Draw red glowing attack circles on the Map
 async function updateMap() {
-    const response = await fetch('/api/geo-data');
+    const response = await fetch('api/geo-data');
     const geoData = await response.json();
     
     markerGroup.clearLayers();
@@ -301,7 +301,7 @@ function escapeHtml(text) {
 
 // Fetch and render malware table rows
 async function updateMalwareTable() {
-    const response = await fetch('/api/malware');
+    const response = await fetch('api/malware');
     const malwareList = await response.json();
     const tableBody = document.getElementById('malware-table-body');
     if (!tableBody) return;
